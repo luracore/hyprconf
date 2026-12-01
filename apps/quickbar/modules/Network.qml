@@ -47,7 +47,7 @@ BarButton {
 
     label: ""
 
-    accent: connectivity === "portal" || connectivity === "limited" ? "warning" : activeWifi || wiredConnected ? "info" : "error"
+    accent: connectivity === "portal" || connectivity === "limited" ? "warning" : activeWifi || wiredConnected ? "green" : "error"
 
     active: popup.visible
 

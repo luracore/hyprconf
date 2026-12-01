@@ -46,7 +46,7 @@ BarButton {
 
     icon: !powered ? "󰂲" : connectedDevices.length > 0 ? "󰂱" : "󰂯"
     label: ""
-    accent: "secondary"
+    accent: "blue"
     active: popup.visible
 
     onClicked: m => {

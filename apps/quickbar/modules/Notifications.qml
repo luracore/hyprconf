@@ -17,6 +17,16 @@ Scope {
     property bool dnd: false
     readonly property int count: history.count
 
+    // Há alguma crítica no histórico? A barra usa isto para ficar vermelha.
+    // O binding depende de history.count: inserir, remover ou limpar reavalia.
+    readonly property bool hasCritical: {
+        for (let i = 0; i < history.count; i++) {
+            if (history.get(i).urgency === NotificationUrgency.Critical)
+                return true;
+        }
+        return false;
+    }
+
     readonly property int panelWidth: 380
     readonly property int popupTimeout: 5000
 

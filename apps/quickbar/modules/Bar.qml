@@ -64,6 +64,7 @@ PanelWindow {
             spacing: Sizes.module.gap
 
             Tray {}
+            Devices { compact: rightRow.compact }
             Network {}
             Bluetooth {}
             Volume { compact: rightRow.compact }
@@ -74,7 +75,10 @@ PanelWindow {
                 compact: rightRow.compact
                 icon: notifs.dnd ? "󰂛" : "󰂚"
                 label: notifs.count > 0 ? String(notifs.count) : ""
-                accent: notifs.dnd ? "warning" : "success"
+                accent: notifs.hasCritical ? "error"
+                      : notifs.dnd ? "info"
+                      : notifs.count > 0 ? "warning"
+                      : "success"
                 active: notifs.centerOpen
                 onClicked: notifs.centerOpen = !notifs.centerOpen
             }

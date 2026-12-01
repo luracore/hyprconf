@@ -150,7 +150,7 @@ BarButton {
     // cor de cada métrica (também usada no painel)
     function cpuAccent() { return cpu >= 95 ? "error" : cpu >= 85 ? "warning" : "primary"; }
     function ramAccent() { return ram >= 95 ? "error" : ram >= 90 ? "warning" : "success"; }
-    function tempAccent() { return temp >= 90 ? "error" : temp >= 80 ? "warning" : "info"; }
+    function tempAccent() { return temp >= 90 ? "red" : temp >= 80 ? "yellow" : "blue"; }
     function batteryAccent() {
         if (charging || full)
             return "success";

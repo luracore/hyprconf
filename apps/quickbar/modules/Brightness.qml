@@ -13,7 +13,7 @@ BarButton {
     icon: control === null ? "󰍹" : brightness < 34 ? "󰃞" : brightness < 67 ? "󰃟" : "󰃠"
     label: control === null ? "" : brightness < 0 ? "--" : brightness + "%"
     labelTemplate: control === null ? "" : "100%"
-    accent: "warning"
+    accent: control === null ? "error" : brightness < 50 ? "blue" : "yellow"
 
     active: popup.visible
 
