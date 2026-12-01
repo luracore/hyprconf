@@ -65,6 +65,7 @@ PanelWindow {
 
             Tray {}
             Devices { compact: rightRow.compact }
+            Disks { compact: rightRow.compact }
             Network {}
             Bluetooth {}
             Volume { compact: rightRow.compact }

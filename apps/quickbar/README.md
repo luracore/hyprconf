@@ -30,6 +30,7 @@ quickbar/
     ├── Network.qml (+ NetworkPanel.qml)
     ├── Bluetooth.qml (+ BluetoothPanel.qml)
     ├── Devices.qml (+ DevicesPanel.qml, devices.sh, Devices.js)  # devices USB e bateria
+    ├── Disks.qml (+ DisksPanel.qml, disks.sh, Disks.js)   # discos: leitura, escrita, temperatura
     ├── Volume.qml (+ AudioPanel.qml)
     ├── System.qml (+ SystemPanel.qml)     # CPU, RAM, temperatura, bateria, perfil
     ├── Brightness.qml (+ DisplayPanel.qml)   # brilho e painel de monitores
@@ -87,6 +88,7 @@ quickshell ipc --path ~/hyprconf/apps/quickbar call <alvo> <função> [args]
 | `brightness` | `togglePanel`, `up`, `down`, `set <0-100>` |
 | `system` | `togglePanel` |
 | `devices` | `togglePanel` |
+| `disks` | `togglePanel` |
 | `notifications` | `toggle`, `open`, `close`, `clear`, `toggleDnd` |
 | `bar` | `toggleCalendar`, `nextMonth`, `previousMonth`, `selectOffset <dias>` |
 | `theme` | `reloadTheme` |
