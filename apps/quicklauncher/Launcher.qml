@@ -376,6 +376,8 @@ Scope {
                     clip: true
                     boundsBehavior: Flickable.StopAtBounds
 
+                    SmoothScroll { view: list }
+
                     highlightMoveDuration: 120
                     highlightFollowsCurrentItem: true
                     highlight: Rectangle {

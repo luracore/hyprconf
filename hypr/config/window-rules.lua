@@ -30,11 +30,11 @@ hl.window_rule({
   center = true,
 })
 
--- namespaces da tela de energia, do lançador e do HyprSettings
+-- namespaces da tela de energia, do lançador, do HyprSettings e da visão geral da barra
 hl.layer_rule({
   name = "blur-bar-overlays",
   match = {
-    namespace = "^qs-(power|launcher|settings)$",
+    namespace = "^qs-(power|launcher|settings|overview)$",
   },
   blur = true,
 })

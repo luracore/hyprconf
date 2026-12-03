@@ -4,12 +4,42 @@ import QtQuick.Layouts
 
 import "../config/Sizes.js" as Sizes
 import qs.config
+import "ui"
+
+import "Cava" as CavaMod
+import "Clock" as ClockMod
+import "DistroButton" as DistroMod
+import "Workspaces" as WorkspacesMod
+import "Tray" as TrayMod
+import "Network" as NetworkMod
+import "Bluetooth" as BluetoothMod
+import "Devices" as DevicesMod
+import "Disks" as DisksMod
+import "Volume" as VolumeMod
+import "Brightness" as BrightnessMod
+import "System" as SystemMod
+import "Notifications" as NotificationsMod
 
 PanelWindow {
     id: barWindow
 
     // o shell.qml: escolhe em qual monitor a barra fica
     property var shell: null
+
+    // instâncias compartilhadas com a visão geral (aberta pela distro)
+    property var modules: ({})
+
+    Component.onCompleted: {
+        modules = {
+            system: systemModule,
+            network: networkModule,
+            bluetooth: bluetoothModule,
+            disks: disksModule,
+            devices: devicesModule,
+            brightness: brightnessModule,
+            cava: cavaModule
+        };
+    }
 
     function setPreferredOutput(name) {
         shell.setPreferredOutput(name);
@@ -31,13 +61,17 @@ PanelWindow {
             anchors.verticalCenter: parent.verticalCenter
             spacing: Sizes.module.gap
 
-            DistroButton { powerMenu: power }
+            DistroMod.DistroButton {
+                id: distroButton
+                modules: barWindow.modules
+                targetScreen: barWindow.screen
+            }
             // o cava antes dos workspaces: não anda quando um workspace abre ou fecha
-            Cava {}
-            Workspaces {}
+            CavaMod.Cava { id: cavaModule }
+            WorkspacesMod.Workspaces {}
         }
 
-        Clock {
+        ClockMod.Clock {
             id: clock
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.verticalCenter: parent.verticalCenter
@@ -63,14 +97,14 @@ PanelWindow {
             anchors.verticalCenter: parent.verticalCenter
             spacing: Sizes.module.gap
 
-            Tray {}
-            Devices { compact: rightRow.compact }
-            Disks { compact: rightRow.compact }
-            Network {}
-            Bluetooth {}
-            Volume { compact: rightRow.compact }
-            Brightness { compact: rightRow.compact; bar: barWindow }
-            System { compact: rightRow.compact }
+            TrayMod.Tray {}
+            DevicesMod.Devices { id: devicesModule; compact: rightRow.compact }
+            DisksMod.Disks { id: disksModule; compact: rightRow.compact }
+            NetworkMod.Network { id: networkModule }
+            BluetoothMod.Bluetooth { id: bluetoothModule }
+            VolumeMod.Volume { id: volumeModule; compact: rightRow.compact }
+            BrightnessMod.Brightness { id: brightnessModule; compact: rightRow.compact; bar: barWindow }
+            SystemMod.System { id: systemModule; compact: rightRow.compact }
 
             BarButton {
                 compact: rightRow.compact
@@ -85,7 +119,6 @@ PanelWindow {
             }
         }
 
-        Notifications { id: notifs }
-        PowerMenu { id: power }
+        NotificationsMod.Notifications { id: notifs }
     }
 }

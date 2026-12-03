@@ -20,9 +20,7 @@ hl.bind("SUPER + M", hl.dsp.exec_cmd(
   "quickshell ipc --path $HOME/hyprconf/apps/quickbar call media togglePanel"
 ))
 
-hl.bind("SUPER + P", hl.dsp.exec_cmd(
-  "quickshell ipc --path $HOME/hyprconf/apps/quickbar call power toggle"
-))
+hl.bind("SUPER + P", hl.dsp.exec_cmd("$HOME/hyprconf/apps/quickpowermenu/toggle.sh"))
 hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd("hyprlock"))
 
 hl.bind("SUPER + S", hl.dsp.exec_cmd("hyprshot -m window"))
@@ -99,8 +97,8 @@ hl.bind("SUPER + SHIFT + 0", hl.dsp.window.move({ workspace = "special:magic" })
 --  ██╔════╝██╔═══██╗████╗  ██║╚══██╔══╝██╔══██╗██╔═══██╗██║     ██╔════╝
 --  ██║     ██║   ██║██╔██╗ ██║   ██║   ██████╔╝██║   ██║██║     ███████╗
 --  ██║     ██║   ██║██║╚██╗██║   ██║   ██╔══██╗██║   ██║██║     ╚════██║
---  ╚██████╗╚██████╔╝██║ ╚████║   ██║   ██████╔╝╚██████╔╝███████╗███████║
---   ╚═════╝ ╚═════╝ ╚═╝  ╚═══╝   ╚═╝   ╚═════╝  ╚═════╝ ╚══════╝╚══════╝
+--  ╚██████╗╚██████╔╝██║ ╚████║   ██║   ██║  ██║╚██████╔╝███████╗███████║
+--   ╚═════╝ ╚═════╝ ╚═╝  ╚═══╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚══════╝
 -- =======================================================================
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
