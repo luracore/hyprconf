@@ -37,7 +37,7 @@ PanelWindow {
         onActivated: Qt.quit()
     }
 
-    // o toggle.sh fecha por aqui quando o seletor já está aberto
+    // fecha o seletor por IPC, se algum script precisar
     IpcHandler {
         target: "style"
 

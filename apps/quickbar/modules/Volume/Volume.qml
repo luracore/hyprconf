@@ -3,7 +3,7 @@ import Quickshell.Services.Pipewire
 import QtQuick
 import "../ui"
 
-BarButton {
+BarModule {
     id: root
 
     readonly property PwNode sink: Pipewire.defaultAudioSink

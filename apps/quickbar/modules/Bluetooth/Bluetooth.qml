@@ -53,6 +53,8 @@ BarButton {
     onClicked: m => {
         if (m.button === Qt.LeftButton)
             root.togglePanel();
+        else if (m.button === Qt.RightButton)
+            root.setPowered(!root.powered);
     }
 
     function setPowered(on) {

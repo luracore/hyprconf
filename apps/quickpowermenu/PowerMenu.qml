@@ -8,8 +8,8 @@ import "config/PowerActions.js" as PowerActions
 import "config/Typo.js" as Typo
 import qs.config
 
-// App próprio, aberto sob demanda por toggle.sh. Enquanto está aberto, aceita:
-//   quickshell ipc --path ~/hyprconf/apps/quickpowermenu call power toggle
+// App próprio, aberto sob demanda por main.sh. Enquanto está aberto, aceita:
+//   quickshell ipc --path ~/hyprconf/apps/quickpowermenu call power close
 Scope {
     id: root
 

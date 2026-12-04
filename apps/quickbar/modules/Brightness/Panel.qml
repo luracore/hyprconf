@@ -11,7 +11,7 @@ PanelSurface {
     id: root
 
     required property var displays
-    property var bar: null          // a janela da barra (Bar.qml)
+    readonly property var barWindow: BarState.window   // janela da barra: em qual monitor ela fica
 
     readonly property bool multi: displays.monitors.length > 1
     // cartões com "Ajustes" abertos (por nome do monitor): a lista de
@@ -265,10 +265,10 @@ PanelSurface {
 
         RowLayout {
             Layout.fillWidth: true
-            visible: root.multi && root.bar !== null
+            visible: root.multi && root.barWindow !== null
             spacing: 10
 
-            readonly property bool here: root.bar !== null && root.bar.screen !== null && root.bar.screen.name === card.mon.name
+            readonly property bool here: root.barWindow !== null && root.barWindow.screen !== null && root.barWindow.screen.name === card.mon.name
 
             Text {
                 visible: parent.here
@@ -284,7 +284,7 @@ PanelSurface {
                 onClicked: {
                     // o painel é preso à barra: fecha antes de ela mudar de monitor
                     root.closeRequested();
-                    root.bar.setPreferredOutput(card.mon.name);
+                    root.barWindow.setPreferredOutput(card.mon.name);
                 }
             }
         }

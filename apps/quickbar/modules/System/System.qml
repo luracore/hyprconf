@@ -4,9 +4,10 @@ import QtQuick
 import "../ui"
 
 // Prioridade (do mais urgente):
-//   bateria ≤ 15% descarregando > temperatura ≥ 90 °C > CPU ≥ 85% > RAM ≥ 90%
-//   > temperatura ≥ 80 °C > padrão (bateria no notebook, CPU no PC)
-BarButton {
+//   bateria ≤ 15% descarregando > temperatura ≥ 90 °C > CPU ≥ 85% > GPU ≥ 85%
+//   > RAM ≥ 90% > VRAM ≥ 90% > temperatura ≥ 80 °C
+//   > padrão (bateria no notebook, CPU no PC)
+BarModule {
     id: root
 
     property real cpu: 0
@@ -15,6 +16,13 @@ BarButton {
     property real ramTotalKiB: 0
     property real temp: -1             // °C, -1 = sem sensor
     property string tempPath: ""       // arquivo do sensor, achado no início
+    property real gpu: -1              // %, -1 = sem GPU
+    property real gpuTemp: -1          // °C, -1 = sem sensor
+    property real vramUsedMiB: 0
+    property real vramTotalMiB: 0
+
+    readonly property bool hasGpu: vramTotalMiB > 0
+    readonly property real vramPercent: hasGpu ? 100 * vramUsedMiB / vramTotalMiB : 0
 
     property real lastIdle: -1
     property real lastTotal: -1
@@ -51,7 +59,68 @@ BarButton {
             temp = milli / 1000;
     }
 
+    // "uso%,VRAM usada MiB,VRAM total MiB,temperatura °C"
+    // (nvidia-smi ou sysfs da AMD)
+    function parseGpu(text) {
+        const parts = text.trim().split(",").map(s => s.trim());
+        if (parts.length < 3)
+            return;
+
+        const util = Number(parts[0]);
+        const used = Number(parts[1]);
+        const total = Number(parts[2]);
+        const temp = Number(parts[3]);
+        if (!isFinite(util) || !isFinite(used) || !isFinite(total) || total <= 0)
+            return;
+
+        gpu = Math.max(0, Math.min(100, util));
+        vramUsedMiB = used;
+        vramTotalMiB = total;
+        gpuTemp = isFinite(temp) && temp > 0 ? temp : -1;
+    }
+
     CommandRunner { id: commands }
+
+    // GPU: NVIDIA via nvidia-smi; AMD via sysfs. Intel (memória compartilhada)
+    // fica de fora. Saída: "uso%,VRAM usada MiB,VRAM total MiB,temperatura °C".
+    readonly property string gpuScript: [
+        'if command -v nvidia-smi >/dev/null 2>&1; then',
+        '  nvidia-smi --query-gpu=utilization.gpu,memory.used,memory.total,temperature.gpu --format=csv,noheader,nounits --loop=2',
+        'fi',
+        'for d in /sys/class/drm/card*/device; do',
+        '  [ -e "$d/mem_info_vram_total" ] || continue',
+        '  while :; do',
+        '    total=$(cat "$d/mem_info_vram_total" 2>/dev/null)',
+        '    used=$(cat "$d/mem_info_vram_used" 2>/dev/null || echo 0)',
+        '    busy=$(cat "$d/gpu_busy_percent" 2>/dev/null || echo 0)',
+        '    temp=$(cat "$d"/hwmon/hwmon*/temp1_input 2>/dev/null | head -n1)',
+        '    [ -n "$total" ] || break',
+        '    [ -n "$temp" ] || temp=0',
+        '    echo "$busy,$((used/1048576)),$((total/1048576)),$((temp/1000))"',
+        '    sleep 2',
+        '  done',
+        'done'
+    ].join("\n")
+
+    Process {
+        id: gpuProcess
+        running: true
+        command: ["sh", "-c", root.gpuScript]
+        environment: ({ "LC_ALL": "C" })
+
+        stdout: SplitParser {
+            onRead: line => root.parseGpu(line)
+        }
+        stderr: StdioCollector {}
+
+        onExited: if (root.hasGpu) gpuRestart.start()
+    }
+
+    Timer {
+        id: gpuRestart
+        interval: 5000
+        onTriggered: gpuProcess.running = true
+    }
 
     // acha o sensor da CPU: Intel (coretemp), AMD (k10temp/zenpower), ARM
     // (cpu_thermal) e, por último, o da placa (acpitz)
@@ -128,13 +197,17 @@ BarButton {
     property bool batteryLow: false
     property bool tempCritical: false
     property bool cpuHigh: false
+    property bool gpuHigh: false
     property bool ramHigh: false
+    property bool vramHigh: false
     property bool tempHigh: false
 
     onBatteryPercentChanged: batteryLow = discharging && (batteryPercent <= 15 || (batteryLow && batteryPercent <= 18))
     onDischargingChanged: batteryLow = discharging && batteryPercent <= 15
     onCpuChanged: cpuHigh = cpu >= 85 || (cpuHigh && cpu >= 75)
+    onGpuChanged: gpuHigh = gpu >= 85 || (gpuHigh && gpu >= 75)
     onRamChanged: ramHigh = ram >= 90 || (ramHigh && ram >= 85)
+    onVramPercentChanged: vramHigh = hasGpu && (vramPercent >= 90 || (vramHigh && vramPercent >= 85))
     onTempChanged: {
         tempCritical = temp >= 90 || (tempCritical && temp >= 85);
         tempHigh = temp >= 80 || (tempHigh && temp >= 75);
@@ -143,15 +216,20 @@ BarButton {
     readonly property string shown: batteryLow ? "battery"
         : tempCritical ? "temp"
         : cpuHigh ? "cpu"
+        : gpuHigh ? "gpu"
         : ramHigh ? "ram"
+        : vramHigh ? "vram"
         : tempHigh ? "temp"
         : hasBattery ? "battery"
         : "cpu"
 
     // cor de cada métrica (também usada no painel)
     function cpuAccent() { return cpu >= 95 ? "error" : cpu >= 85 ? "warning" : "primary"; }
+    function gpuAccent() { return gpu >= 95 ? "error" : gpu >= 85 ? "warning" : "primary"; }
     function ramAccent() { return ram >= 95 ? "error" : ram >= 90 ? "warning" : "success"; }
+    function vramAccent() { return vramPercent >= 95 ? "error" : vramPercent >= 90 ? "warning" : "success"; }
     function tempAccent() { return temp >= 90 ? "red" : temp >= 80 ? "yellow" : "blue"; }
+    function gpuTempAccent() { return gpuTemp >= 90 ? "red" : gpuTemp >= 80 ? "yellow" : "blue"; }
     function batteryAccent() {
         if (charging || full)
             return "success";
@@ -161,15 +239,21 @@ BarButton {
     icon: shown === "battery" ? batteryIcon()
         : shown === "temp" ? "󰔏"
         : shown === "ram" ? "󰍛"
+        : shown === "gpu" ? "󰏗"
+        : shown === "vram" ? "󰍛"
         : "󰻠"
     label: shown === "battery" ? batteryPercent + "%"
         : shown === "temp" ? Math.round(temp) + "°C"
         : shown === "ram" ? Math.round(ram) + "%"
+        : shown === "gpu" ? Math.round(gpu) + "%"
+        : shown === "vram" ? Math.round(vramPercent) + "%"
         : Math.round(cpu) + "%"
     labelTemplate: "100%"
     accent: shown === "battery" ? batteryAccent()
         : shown === "temp" ? tempAccent()
         : shown === "ram" ? ramAccent()
+        : shown === "gpu" ? gpuAccent()
+        : shown === "vram" ? vramAccent()
         : cpuAccent()
     active: popup.visible
 

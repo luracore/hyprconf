@@ -8,7 +8,7 @@ import "Model.js" as Model
 // Devices USB (hubs de fora). Nome e bateria vêm só do sysfs: nada aqui
 // conhece modelo de mouse ou teclado, então trocar o periférico não muda o
 // código. A política de classes fica em Model.js (hiddenClasses).
-BarButton {
+BarModule {
     id: root
 
     property var rows: []

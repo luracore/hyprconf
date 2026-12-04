@@ -2,10 +2,9 @@ import Quickshell.Io
 import QtQuick
 import "../ui"
 
-BarButton {
+BarModule {
     id: root
 
-    property var bar: null          // a janela da barra (Bar.qml): em qual monitor ela fica
     readonly property var control: displays.primary
     // a visão geral reutiliza o mesmo estado dos monitores do painel da barra
     readonly property var displayState: displays
@@ -64,7 +63,6 @@ BarButton {
 
             anchors.fill: parent
             displays: displays
-            bar: root.bar
             active: popup.visible
             onCloseRequested: popup.visible = false
         }

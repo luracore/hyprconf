@@ -9,7 +9,7 @@ import "Model.js" as Model
 // com o ícone, colorido pela maior temperatura; o painel mostra cada disco,
 // leitura/escrita, temperatura e partições. A temperatura vem do hwmon e é
 // ligada ao disco pelo caminho no sysfs, não pelo modelo.
-BarButton {
+BarModule {
     id: root
 
     property var rows: []

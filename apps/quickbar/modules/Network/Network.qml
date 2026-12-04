@@ -54,6 +54,8 @@ BarButton {
     onClicked: m => {
         if (m.button === Qt.LeftButton)
             root.togglePanel();
+        else if (m.button === Qt.RightButton)
+            root.setWifiEnabled(!root.wifiEnabled);
     }
 
     // Consultas

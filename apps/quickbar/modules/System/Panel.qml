@@ -47,6 +47,10 @@ PanelSurface {
         return (kib / 1048576).toFixed(1).replace(".", ",");
     }
 
+    function gibMib(mib) {
+        return (mib / 1024).toFixed(1).replace(".", ",");
+    }
+
     function batteryStatus() {
         if (!battery)
             return "";
@@ -154,6 +158,36 @@ PanelSurface {
         value: Math.round(root.sys.temp) + " °C"
         fraction: (root.sys.temp - 30) / 70
         barColor: root.accentColorOf(root.sys.tempAccent())
+    }
+
+    MeterRow {
+        Layout.fillWidth: true
+        visible: root.sys.hasGpu
+        icon: "󰏗"
+        label: "GPU"
+        value: Math.round(root.sys.gpu) + "%"
+        fraction: root.sys.gpu / 100
+        barColor: root.accentColorOf(root.sys.gpuAccent())
+    }
+
+    MeterRow {
+        Layout.fillWidth: true
+        visible: root.sys.hasGpu
+        icon: "󰍛"
+        label: "VRAM"
+        value: root.gibMib(root.sys.vramUsedMiB) + " de " + root.gibMib(root.sys.vramTotalMiB) + " GiB"
+        fraction: root.sys.vramPercent / 100
+        barColor: root.accentColorOf(root.sys.vramAccent())
+    }
+
+    MeterRow {
+        Layout.fillWidth: true
+        visible: root.sys.hasGpu && root.sys.gpuTemp >= 0
+        icon: "󰔏"
+        label: "Temperatura da GPU"
+        value: Math.round(root.sys.gpuTemp) + " °C"
+        fraction: (root.sys.gpuTemp - 30) / 70
+        barColor: root.accentColorOf(root.sys.gpuTempAccent())
     }
 
     PanelDivider {}

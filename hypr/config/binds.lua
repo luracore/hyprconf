@@ -14,13 +14,13 @@ hl.bind("SUPER + B", hl.dsp.exec_cmd(run .. " browser"))
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(
   "quickshell ipc --path $HOME/hyprconf/apps/quicklauncher call launcher toggle"
 ))
-hl.bind("SUPER + T", hl.dsp.exec_cmd("$HOME/hyprconf/apps/quickstyle/toggle.sh"))
+hl.bind("SUPER + T", hl.dsp.exec_cmd("$HOME/hyprconf/apps/quickstyle/main.sh"))
 hl.bind("SUPER + A", hl.dsp.exec_cmd(run .. " terminal -e opencode"))
 hl.bind("SUPER + M", hl.dsp.exec_cmd(
   "quickshell ipc --path $HOME/hyprconf/apps/quickbar call media togglePanel"
 ))
 
-hl.bind("SUPER + P", hl.dsp.exec_cmd("$HOME/hyprconf/apps/quickpowermenu/toggle.sh"))
+hl.bind("SUPER + P", hl.dsp.exec_cmd("$HOME/hyprconf/apps/quickpowermenu/main.sh"))
 hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd("hyprlock"))
 
 hl.bind("SUPER + S", hl.dsp.exec_cmd("hyprshot -m window"))
