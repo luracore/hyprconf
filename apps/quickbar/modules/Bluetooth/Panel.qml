@@ -12,79 +12,15 @@ PanelSurface {
 
     required property var bt
 
-    // endereços com os detalhes abertos; um mapa permite expandir vários
-    property var expanded: ({})
+    property string expanded: ""
     property string pinInput: ""
-
-    // na visão geral os dispositivos já conectados abrem expandidos
-    property bool autoExpandConnected: false
-    property bool _autoExpandPending: false
 
     implicitWidth: 400
 
-    function setExpandedFor(address, on) {
-        const next = Object.assign({}, root.expanded);
-        if (on)
-            next[address] = true;
-        else
-            delete next[address];
-        root.expanded = next;
-    }
-
-    function clearExpanded() {
-        root.expanded = {};
-    }
-
-    function applyAutoExpand() {
-        if (!root._autoExpandPending)
-            return;
-
-        const next = {};
-        for (const d of root.bt.connectedDevices)
-            next[d.address] = true;
-        root.expanded = next;
-        root._autoExpandPending = false;
-    }
-
-    // no painel da barra o timer do módulo já atualiza; na visão geral o
-    // popup fica fechado, então atualiza os perfis ao abrir o card
-    onActiveChanged: {
-        if (active) {
-            if (root.bt.refreshCards)
-                root.bt.refreshCards();
-            if (root.autoExpandConnected) {
-                root._autoExpandPending = true;
-                autoExpandTimer.restart();
-            }
-        } else {
-            root._autoExpandPending = false;
-            autoExpandTimer.stop();
-        }
-    }
-
-    property Timer autoExpandTimer: Timer {
-        interval: 200
-        onTriggered: root.applyAutoExpand()
-    }
-
-    property Connections connectedWatcher: Connections {
-        target: root.bt
-
-        function onConnectedDevicesChanged() {
-            if (root.active) {
-                root.bt.refreshCards();
-                root.applyAutoExpand();
-            }
-        }
-    }
-
-    // no painel da barra o timer do módulo já atualiza; na visão geral o
-    // popup fica fechado, então atualiza os perfis ao abrir o card
-
     closesOnEscape: false
     onEscapePressed: {
-        if (Object.keys(root.expanded).length > 0)
-            root.clearExpanded();
+        if (root.expanded !== "")
+            root.expanded = "";
         else
             root.closeRequested();
     }
@@ -250,7 +186,7 @@ PanelSurface {
 
                 required property var modelData
                 readonly property var d: modelData
-                readonly property bool isExpanded: root.expanded[d.address] === true
+                readonly property bool isExpanded: root.expanded === d.address
                 readonly property var audio: root.bt.audioCards[d.address] ?? null
 
                 Layout.fillWidth: true
@@ -263,7 +199,7 @@ PanelSurface {
                     status: root.statusText(paired.d)
                     highlighted: paired.d.connected
                     open: paired.isExpanded
-                    onClicked: root.setExpandedFor(paired.d.address, !paired.isExpanded)
+                    onClicked: root.expanded = paired.isExpanded ? "" : paired.d.address
                 }
 
                 ColumnLayout {
@@ -299,7 +235,7 @@ PanelSurface {
                             text: "Esquecer"
                             accent: Theme.colors.error
                             onClicked: {
-                                root.setExpandedFor(paired.d.address, false);
+                                root.expanded = "";
                                 paired.d.forget();
                             }
                         }

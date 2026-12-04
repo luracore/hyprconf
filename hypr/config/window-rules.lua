@@ -34,7 +34,7 @@ hl.window_rule({
 hl.layer_rule({
   name = "blur-bar-overlays",
   match = {
-    namespace = "^qs-(power|launcher|settings|overview)$",
+    namespace = "^qs-(power|launcher|settings)$",
   },
   blur = true,
 })

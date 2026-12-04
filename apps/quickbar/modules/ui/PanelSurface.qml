@@ -11,12 +11,6 @@ Rectangle {
 
     property bool active: true
     property bool closesOnEscape: true
-    // painéis embutidos (visão geral) desligam o atalho para o Esc não ficar
-    // ambíguo entre vários painéis na mesma janela
-    property bool handlesEscape: true
-    // quando o card tem altura fixa, o conteúdo rola por dentro em vez de
-    // vazar para fora do cartão
-    property bool scrollable: false
     property int padding: 14
     property alias spacing: column.spacing
     default property alias content: column.data
@@ -34,7 +28,7 @@ Rectangle {
     Shortcut {
         sequence: "Escape"
         context: Qt.WindowShortcut
-        enabled: surface.active && surface.handlesEscape
+        enabled: surface.active
         onActivated: {
             surface.escapePressed();
             if (surface.closesOnEscape)
@@ -42,29 +36,11 @@ Rectangle {
         }
     }
 
-    Flickable {
-        id: scroll
+    ColumnLayout {
+        id: column
 
         anchors.fill: parent
         anchors.margins: surface.padding
-        contentWidth: width
-        // se sobra espaço o conteúdo estica; se falta, o cartão rola
-        contentHeight: surface.scrollable ? Math.max(column.implicitHeight, height) : height
-        clip: surface.scrollable
-        interactive: surface.scrollable && contentHeight > height + 1
-        boundsBehavior: Flickable.StopAtBounds
-
-        SmoothScroll {
-            view: scroll
-            wheelEnabled: surface.scrollable
-        }
-
-        ColumnLayout {
-            id: column
-
-            width: scroll.width
-            height: scroll.contentHeight
-            spacing: 14
-        }
+        spacing: 14
     }
 }

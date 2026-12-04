@@ -9,7 +9,6 @@ WheelHandler {
     property var view: null
     property real step: 170          // pixels por entalhe de 120
     property int duration: 120
-    property bool wheelEnabled: true
 
     property real _targetY: -1
 
@@ -18,7 +17,7 @@ WheelHandler {
 
     acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
     target: null
-    enabled: root.wheelEnabled && root.canScroll
+    enabled: root.canScroll
 
     onWheel: event => {
         const flick = root.view;

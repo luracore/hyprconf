@@ -17,48 +17,14 @@ PanelSurface {
     // cartões com "Ajustes" abertos (por nome do monitor): a lista de
     // monitores é relida a cada mudança e recria os cartões
     property var expanded: ({})
-    // na visão geral o primeiro monitor já abre com os ajustes
-    property bool autoExpandFirst: false
-    property bool _autoExpandPending: false
 
     implicitWidth: 400
-
-    function applyAutoExpand() {
-        if (!root._autoExpandPending || root.displays.monitors.length === 0)
-            return;
-
-        const first = root.displays.monitors[0];
-        if (root.expanded[first.name] !== true)
-            root.expanded = Object.assign({}, root.expanded, { [first.name]: true });
-        root._autoExpandPending = false;
-    }
 
     onActiveChanged: {
         if (active) {
             displays.refreshMonitors();
             for (const c of displays.controls)
                 c.refresh();
-            if (root.autoExpandFirst) {
-                root._autoExpandPending = true;
-                autoExpandTimer.restart();
-            }
-        } else {
-            root._autoExpandPending = false;
-            autoExpandTimer.stop();
-        }
-    }
-
-    property Timer autoExpandTimer: Timer {
-        interval: 250
-        onTriggered: root.applyAutoExpand()
-    }
-
-    property Connections monitorWatcher: Connections {
-        target: root.displays
-
-        function onMonitorsChanged() {
-            if (root.active)
-                root.applyAutoExpand();
         }
     }
 

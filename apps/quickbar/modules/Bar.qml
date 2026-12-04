@@ -26,21 +26,6 @@ PanelWindow {
     // o shell.qml: escolhe em qual monitor a barra fica
     property var shell: null
 
-    // instâncias compartilhadas com a visão geral (aberta pela distro)
-    property var modules: ({})
-
-    Component.onCompleted: {
-        modules = {
-            system: systemModule,
-            network: networkModule,
-            bluetooth: bluetoothModule,
-            disks: disksModule,
-            devices: devicesModule,
-            brightness: brightnessModule,
-            cava: cavaModule
-        };
-    }
-
     function setPreferredOutput(name) {
         shell.setPreferredOutput(name);
     }
@@ -63,8 +48,6 @@ PanelWindow {
 
             DistroMod.DistroButton {
                 id: distroButton
-                modules: barWindow.modules
-                targetScreen: barWindow.screen
             }
             // o cava antes dos workspaces: não anda quando um workspace abre ou fecha
             CavaMod.Cava { id: cavaModule }
