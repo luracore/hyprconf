@@ -12,7 +12,7 @@ ln -sfn TokyoNight.json ~/hyprconf/themes/current
 ```
 
 O `converters/main.js` aplica no foot, Neovim, OpenCode, GTK, Qt, na tela de
-bloqueio (hyprlock), no fzf do RepoStore, nos ícones (as pastas do Papirus ganham a cor primária) e no cursor
+bloqueio (hyprlock), no fzf do Lura Repos, nos ícones (as pastas do Papirus ganham a cor primária) e no cursor
 (desenhado em SVG no próprio conversor), e avisa a
 barra e os outros apps do Quickshell abertos. Só trocar o link não basta: rode
 o `main.js` depois.
@@ -32,7 +32,7 @@ para quando não houver hyprconf).
 | OpenCode | a paleta do terminal (a do foot) | `"theme": { "name": "system" }` no `cli.json` |
 | Hyprland (cor de fundo) | `~/.config/hypr/config/current.lua` | `require("./config/current")` no `hyprland.lua` |
 | hyprlock | `~/.config/hypr/hyprlock-current.conf` | `source = ~/.config/hypr/hyprlock-current.conf` no `hyprlock.conf` |
-| fzf (RepoStore) | `apps/repostore/fzf-current.opts` | lido pelo `lib/common.sh` |
+| fzf (Lura Repos) | `apps/lura-repos/fzf-current.opts` | lido pelo `lib/common.sh` |
 
 As pastas de config desses programas e dos temas de GTK, ícones e cursor ficam
 em `hyprconf/defaults/`, e o `install.sh` liga cada uma ao seu lugar (a lista

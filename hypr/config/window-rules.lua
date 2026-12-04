@@ -23,18 +23,18 @@ hl.window_rule({
 hl.window_rule({
   name = "package-app",
   match = {
-    class = "^repostore$",
+    class = "^lura-repos$",
   },
   float = true,
   size = "1300 780",
   center = true,
 })
 
--- namespaces da tela de energia, do lançador, do HyprSettings e da visão geral da barra
+-- namespaces do Lura Power, Lura Launch, Lura Settings e da barra
 hl.layer_rule({
   name = "blur-bar-overlays",
   match = {
-    namespace = "^qs-(power|launcher|settings)$",
+    namespace = "^lura-(power|launch|settings)$",
   },
   blur = true,
 })

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lura Settings
+GenericName=Configurações do ambiente Lura
+Comment=Wallpapers, temas, atalhos, programas padrão, pacotes e mais
+Icon=preferences-system
+Exec=sh -c "exec ~/hyprconf/apps/lura-settings/main.sh"
+Terminal=false
+Categories=Settings;
+Keywords=configurações;ajustes;settings;wallpaper;tema;atalhos;padrão;hyprland;lura;

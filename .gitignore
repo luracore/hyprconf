@@ -10,7 +10,7 @@
 # cores geradas pelos conversores
 /hypr/hyprlock-current.conf
 /hypr/config/current.lua
-/apps/repostore/fzf-current.opts
+/apps/lura-repos/fzf-current.opts
 
 # tema ativo: escolha local (o install.sh sorteia um se faltar)
 /themes/current

@@ -168,6 +168,12 @@ setup_desktop_shortcuts() {
 
   mkdir -p "$DATA_DIR/applications"
 
+  # nomes antigos, de antes da suíte Lura
+  rm -f "$DATA_DIR/applications/hyprsettings.desktop" \
+        "$DATA_DIR/applications/repostore.desktop" \
+        "$DATA_DIR/applications/quickstyle.desktop" \
+        "$DATA_DIR/applications/quickpowermenu.desktop"
+
   shopt -s nullglob
   desktops=("$REPO_DIR"/applications/*.desktop)
   shopt -u nullglob
@@ -180,7 +186,7 @@ setup_desktop_shortcuts() {
 
 # Copia as prioridades iniciais do lançador sem sobrescrever escolhas já feitas.
 seed_launcher_pins() {
-  local state="$REPO_DIR/apps/quicklauncher/state"
+  local state="$REPO_DIR/apps/lura-launch/state"
   local defaults="$state/defaults.json"
   local pins="$state/pins.json"
 
@@ -378,7 +384,7 @@ print_next_steps() {
   echo "  - saia e entre de novo no Hyprland: a barra, o lançador e as variáveis de"
   echo "    ambiente (como a do qt6ct) só pegam tudo o que foi instalado numa sessão nova;"
   echo "  - abra o nvim uma vez: ele baixa os plugins e o Mason instala os LSPs;"
-  echo "  - SUPER + SPACE abre o lançador; o HyprSettings leva a todo o resto."
+  echo "  - SUPER + SPACE abre o Lura Launch; o Lura Settings leva a todo o resto."
 }
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Abre um programa padrão de ~/hyprconf/defaults.conf, ex.: lura-run editor arquivo
+# Relê o arquivo a cada uso: trocar um padrão vale na hora.
+
+conf="$HOME/hyprconf/defaults.conf"
+name=${1:?uso: lura-run <programa> [argumentos]}
+shift
+
+cmd=$(awk -F= -v key="$name" '
+    /^[[:space:]]*(#|$)/ { next }
+    { k = $1; gsub(/^[[:space:]]+|[[:space:]]+$/, "", k) }
+    k == key { sub(/^[^=]*=[[:space:]]*/, ""); sub(/[[:space:]]+$/, ""); print; exit }
+' "$conf")
+
+if [[ -z $cmd ]]; then
+    notify-send "Lura" "\"$name\" não está em defaults.conf" 2>/dev/null
+    echo "lura-run: \"$name\" não está em $conf" >&2
+    exit 1
+fi
+
+# o programa (a primeira palavra do comando) precisa estar instalado: chamado
+# por um atalho, sem isso nada aconteceria e ninguém saberia por quê
+prog=${cmd%%[[:space:]]*}
+if ! command -v "$prog" >/dev/null && [[ ! -x ${prog/#\~/$HOME} ]]; then
+    notify-send "Lura" "\"$prog\" não está instalado (\"$name\" em defaults.conf)" 2>/dev/null
+    echo "lura-run: \"$prog\" não está instalado (\"$name\" em $conf)" >&2
+    exit 1
+fi
+
+# o comando pode ter argumentos próprios (ex.: "foot -e nvim")
+exec sh -c "$cmd \"\$@\"" lura-run "$@"

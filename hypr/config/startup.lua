@@ -12,10 +12,10 @@ hl.on("hyprland.start", function()
     fi
   ]])
 
-  hl.exec_cmd("quickshell --path $HOME/hyprconf/apps/quickbar")
+  hl.exec_cmd("quickshell --path $HOME/hyprconf/apps/lura-bar")
 
   -- o lançador fica rodando; SUPER + SPACE abre por IPC
-  hl.exec_cmd("quickshell --path $HOME/hyprconf/apps/quicklauncher")
+  hl.exec_cmd("quickshell --path $HOME/hyprconf/apps/lura-launch")
 
   hl.exec_cmd("hypridle")
 end)

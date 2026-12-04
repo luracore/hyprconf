@@ -1,6 +1,6 @@
 # Hyprconf
 
-Meu ambiente **Arch Linux + Hyprland**: barra, lançador, seletor de wallpaper e tema, gerenciador de pacotes e configurações feitos em Quickshell, com um tema de cores que vale para o sistema todo.
+Meu ambiente **Arch Linux + Hyprland**: a suíte **Lura** (barra, lançador, seletor de wallpaper e tema, gerenciador de pacotes e configurações) feita em Quickshell, com um tema de cores que vale para o sistema todo.
 
 ## Instalação
 
@@ -40,5 +40,5 @@ xdg-mime default thunar.desktop inode/directory
 ## Uso
 
 - `SUPER + SPACE` abre o lançador de aplicativos.
-- O **HyprSettings**, disponível no lançador, dá acesso às configurações do ambiente: wallpapers, temas, atalhos, programas padrão, pacotes, monitores, aparência e inicialização de aplicativos.
+- O **Lura Settings**, disponível no lançador, dá acesso às configurações do ambiente: wallpapers, temas, atalhos, programas padrão, pacotes, monitores, aparência e inicialização de aplicativos.
 

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lura Power
+GenericName=Desligar, reiniciar ou sair
+Comment=Tela de energia da sessão
+Icon=system-shutdown
+Exec=sh -c "exec ~/hyprconf/apps/lura-power/main.sh"
+Terminal=false
+Categories=System;
+Keywords=energia;desligar;reiniciar;suspender;sair;logout;shutdown;power;reboot;lura;

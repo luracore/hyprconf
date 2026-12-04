@@ -1,4 +1,4 @@
-local run = "$HOME/hyprconf/apps/hyprrunner"
+local run = "$HOME/hyprconf/apps/lura-run"
 
 -- ================================================================
 --   ██████╗ ██████╗  ██████╗  ██████╗ ██████╗  █████╗ ███╗   ███╗
@@ -12,15 +12,15 @@ hl.bind("SUPER + RETURN", hl.dsp.exec_cmd(run .. " terminal"))
 hl.bind("SUPER + E", hl.dsp.exec_cmd(run .. " files"))
 hl.bind("SUPER + B", hl.dsp.exec_cmd(run .. " browser"))
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(
-  "quickshell ipc --path $HOME/hyprconf/apps/quicklauncher call launcher toggle"
+  "quickshell ipc --path $HOME/hyprconf/apps/lura-launch call launcher toggle"
 ))
-hl.bind("SUPER + T", hl.dsp.exec_cmd("$HOME/hyprconf/apps/quickstyle/main.sh"))
+hl.bind("SUPER + T", hl.dsp.exec_cmd("$HOME/hyprconf/apps/lura-style/main.sh"))
 hl.bind("SUPER + A", hl.dsp.exec_cmd(run .. " terminal -e opencode"))
 hl.bind("SUPER + M", hl.dsp.exec_cmd(
-  "quickshell ipc --path $HOME/hyprconf/apps/quickbar call media togglePanel"
+  "quickshell ipc --path $HOME/hyprconf/apps/lura-bar call media togglePanel"
 ))
 
-hl.bind("SUPER + P", hl.dsp.exec_cmd("$HOME/hyprconf/apps/quickpowermenu/main.sh"))
+hl.bind("SUPER + P", hl.dsp.exec_cmd("$HOME/hyprconf/apps/lura-power/main.sh"))
 hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd("hyprlock"))
 
 hl.bind("SUPER + S", hl.dsp.exec_cmd("hyprshot -m window"))
@@ -110,5 +110,5 @@ hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("quickshell ipc --path $HOME/hyprconf/apps/quickbar call brightness up"),   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("quickshell ipc --path $HOME/hyprconf/apps/quickbar call brightness down"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("quickshell ipc --path $HOME/hyprconf/apps/lura-bar call brightness up"),   { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("quickshell ipc --path $HOME/hyprconf/apps/lura-bar call brightness down"), { locked = true, repeating = true })

@@ -1,10 +1,10 @@
-// fzf do RepoStore: vale na próxima vez que ele abrir.
+// fzf do Lura Repos: vale na próxima vez que ele abrir.
 
 "use strict";
 
 const path = require("path");
 
-const TARGET = path.resolve(__dirname, "../../../apps/repostore/fzf-current.opts");
+const TARGET = path.resolve(__dirname, "../../../apps/lura-repos/fzf-current.opts");
 
 function generate(c) {
     // bg -1: o fundo do terminal, que já segue o tema
