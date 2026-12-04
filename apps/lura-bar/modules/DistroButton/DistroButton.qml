@@ -26,9 +26,17 @@ BarButton {
     icon: root.distro ? root.distro.icon : ""
     accent: root.distro ? root.distro.color : "text"
 
-    // botão direito abre o terminal padrão (defaults.conf)
+    // esquerdo abre o Lura Power; meio reinicia a barra; direito abre o terminal
     onClicked: m => {
-        if (m.button === Qt.RightButton)
+        if (m.button === Qt.LeftButton)
+            Quickshell.execDetached([
+                Quickshell.env("HOME") + "/hyprconf/apps/lura-power/main.sh"
+            ]);
+        else if (m.button === Qt.MiddleButton)
+            Quickshell.execDetached([
+                Quickshell.env("HOME") + "/hyprconf/apps/lura-bar/restart.sh"
+            ]);
+        else if (m.button === Qt.RightButton)
             Quickshell.execDetached([
                 Quickshell.env("HOME") + "/hyprconf/apps/lura-run", "terminal"
             ]);
